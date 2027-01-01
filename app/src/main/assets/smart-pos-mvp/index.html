@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071b45"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ma Zin POS"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="ဆိုင်အတွက် Smart POS စမ်းသပ်ဗားရှင်း">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>Ma Zin POS</title>
+</head>
+<body>
+  <header class="topbar"><div><div class="brand">MA ZIN <span>POS</span></div><small id="branchLabel">ပင်မဆိုင်</small></div><div class="top-actions"><span id="today"></span><label class="currency-switch">ငွေကြေး <select id="currencySelect" aria-label="ငွေကြေးရွေးရန်"><option value="THB">ဘတ် (฿)</option><option value="MMK">ကျပ် (Ks)</option></select></label><button class="ghost" id="exportBtn">စာရင်းထုတ်ရန် ↓</button></div></header>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="nav active" data-page="dashboard">▦　Dashboard</button>
+      <button class="nav" data-page="sales">▣　အရောင်း</button>
+      <button class="nav" data-page="products">▤　ကုန်ပစ္စည်း</button>
+      <button class="nav" data-page="stock">⚑　Stock သတိပေးချက်</button>
+      <button class="nav" data-page="history">▥　အရောင်းမှတ်တမ်း</button>
+      <div class="side-note">MVP · Offline mode</div>
+    </aside>
+    <main>
+      <section id="dashboard" class="page active">
+        <div class="page-head"><div><p class="eyebrow">OVERVIEW</p><h1>မင်္ဂလာပါ 👋</h1><p class="muted">ဒီနေ့ ဆိုင်ရဲ့ အခြေအနေကို ကြည့်ရှုနိုင်ပါတယ်။</p></div><button class="primary" data-go="sales">+ အရောင်းစတင်ရန်</button></div>
+        <div class="stats"><article class="stat"><span>ဒီနေ့ အရောင်း</span><strong id="todaySales">0 ฿</strong><small id="todayCount">0 ဘောင်ချာ</small></article><article class="stat"><span>ကုန်ပစ္စည်းအမျိုးအစား</span><strong id="productCount">0</strong><small>စာရင်းသွင်းထားသော ပစ္စည်း</small></article><article class="stat warn"><span>Stock နည်းနေသောပစ္စည်း</span><strong id="lowCount">0</strong><small>လက်ကျန် ၂ ခုအောက်</small></article><article class="stat"><span>စုစုပေါင်း Stock</span><strong id="stockCount">0</strong><small>ခု</small></article></div>
+        <div class="panel"><div class="panel-head"><div><h2>Stock သတိပေးချက်</h2><p class="muted">လက်ကျန် ၂ ခုအောက်ရှိသော ပစ္စည်းများ</p></div><button class="text-btn" data-go="stock">အားလုံးကြည့်ရန် →</button></div><div id="dashAlerts"></div></div>
+        <div class="panel"><div class="panel-head"><div><h2>နောက်ဆုံးအရောင်းများ</h2><p class="muted">မကြာသေးမီက ရောင်းချထားသော ဘောင်ချာများ</p></div><button class="text-btn" data-go="history">မှတ်တမ်းကြည့်ရန် →</button></div><div id="recentSales"></div></div>
+      </section>
+      <section id="sales" class="page">
+        <div class="page-head"><div><p class="eyebrow">CHECKOUT</p><h1>အရောင်း</h1><p class="muted">ပစ္စည်းရွေးပြီး ငွေရှင်းပါ။</p></div></div>
+        <div class="sales-layout"><div class="panel catalog"><div class="tools"><input id="saleSearch" placeholder="ပစ္စည်းအမည် / Code ရှာရန်"><select id="saleCategory"><option value="">အမျိုးအစားအားလုံး</option></select></div><div id="saleProducts" class="product-grid"></div></div><div class="panel cart"><div class="panel-head"><h2>🛒 အရောင်းစာရင်း</h2><button class="text-btn" id="clearCart">ရှင်းရန်</button></div><div id="cartItems" class="cart-items"><p class="empty">ပစ္စည်းမရွေးရသေးပါ။</p></div><div class="total-line"><span>စုစုပေါင်း</span><strong id="cartTotal">0 ฿</strong></div><label>လျှော့ဈေး<input type="number" min="0" id="discount" value="0"></label><label>ငွေပေးချေမှု<select id="payment"><option>ငွေသား</option><option>Mobile Pay</option><option>ဘဏ်လွှဲ</option></select></label><button class="primary full" id="checkout">ငွေရှင်းပြီး ဘောင်ချာသိမ်းရန်</button></div></div>
+      </section>
+      <section id="products" class="page">
+        <div class="page-head"><div><p class="eyebrow">INVENTORY</p><h1>ကုန်ပစ္စည်းများ</h1><p class="muted">ပစ္စည်းအသစ်ထည့်ခြင်းနှင့် ဈေးနှုန်း၊ လက်ကျန် ပြင်ဆင်ခြင်း။</p></div><div class="head-actions"><button class="ghost manage-toggle" id="toggleAddProduct">ပစ္စည်းအသစ်ခလုတ် ဖျောက်ရန်</button><button class="primary" id="addProduct">+ ပစ္စည်းအသစ်</button></div></div>
+        <div class="panel"><div class="tools"><input id="productSearch" placeholder="ပစ္စည်းရှာရန်"><select id="productFilter"><option value="all">အားလုံး</option><option value="low">Stock နည်း (၂ ခုအောက်)</option><option value="ok">ပုံမှန်</option></select></div><div class="table-wrap"><table><thead><tr><th>ပစ္စည်း</th><th>အမျိုးအစား</th><th>ဝယ်ဈေး</th><th>ရောင်းဈေး</th><th>လက်ကျန်</th><th>လုပ်ဆောင်ချက်</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
+      </section>
+      <section id="stock" class="page"><div class="page-head"><div><p class="eyebrow">LOW STOCK</p><h1>Stock သတိပေးချက်</h1><p class="muted">လက်ကျန် ၂ ခုအောက်ရှိသော ပစ္စည်းများကို ပြသထားသည်။</p></div></div><div id="stockList" class="panel"></div></section>
+      <section id="history" class="page"><div class="page-head"><div><p class="eyebrow">TRANSACTIONS</p><h1>အရောင်းမှတ်တမ်း</h1><p class="muted">သိမ်းဆည်းထားသော ဘောင်ချာများ။</p></div></div><div class="panel table-wrap"><table><thead><tr><th>ဘောင်ချာ</th><th>နေ့စွဲ / အချိန်</th><th>ပစ္စည်းအရေအတွက်</th><th>ငွေပေးချေမှု</th><th>စုစုပေါင်း</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+    </main>
+  </div>
+  <dialog id="productDialog"><form method="dialog" id="productForm"><div class="dialog-head"><h2 id="dialogTitle">ပစ္စည်းအသစ်ထည့်ရန်</h2><button type="button" class="close" id="closeProductDialog" aria-label="ပိတ်ရန်">×</button></div><input type="hidden" id="editId"><label>ပစ္စည်းဓာတ်ပုံ<input id="pImage" type="file" accept="image/*"><small class="muted">ပုံရွေးပြီး နာမည်နဲ့တွဲပြသပါမယ်။</small><img id="imagePreview" class="image-preview" alt="ပစ္စည်းပုံ အကြိုကြည့်ရန်" hidden></label><label>ပစ္စည်းအမည် *<input id="pName" required placeholder="ဥပမာ - ဓာတ်ဗူး"></label><div class="form-row"><label>Code / Barcode<input id="pCode" placeholder="ဥပမာ - TH001"></label><label>အမျိုးအစား<select id="pCategory"><option>ဖုန်းနှင့် Accessories</option><option>အီလက်ထရောနစ်</option><option>အိမ်သုံးပစ္စည်း</option><option>လူသုံးကုန်ပစ္စည်း</option><option>အခြား</option></select></label></div><div class="form-row"><label>ဝယ်ဈေး<input id="pCost" type="number" min="0" required value="0"></label><label>ရောင်းဈေး<input id="pPrice" type="number" min="0" required value="0"></label></div><label>လက်ကျန်အရေအတွက်<input id="pStock" type="number" min="0" required value="0"></label><div class="dialog-actions"><button type="button" class="ghost" id="cancelProductDialog">မလုပ်တော့ပါ</button><button class="primary" id="saveProduct" value="default">သိမ်းဆည်းရန်</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>

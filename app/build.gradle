@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.mazin.pos'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.mazin.pos'
+        minSdk 23
+        targetSdk 35
+        versionCode 16
+        versionName '1.6'
+    }
+}
